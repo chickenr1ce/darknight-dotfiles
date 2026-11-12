@@ -75,8 +75,8 @@ alias clear "printf '\033[2J\033[3J\033[1;1H'"
 alias q 'qs -c ii'
 alias ff 'fastfetch'
 
-alias skinpulse 'cd /home/alexiz/Projects/CS2_SkinPrice_Scraper && python3 tui.py'
-alias skinpulse-manage 'cd /home/alexiz/Projects/CS2_SkinPrice_Scraper && python3 manage.py'
+alias skinpulse 'cd /home/alexiz/Projects/skinpulse-tui && python3 tui.py'
+alias skinpulse-manage 'cd /home/alexiz/Projects/skinpulse-tui && python3 manage.py'
 alias please 'sudo'
 alias updatepls 'sudo pacman -Syu'
 alias winboot 'sudo efibootmgr -n 0000 && reboot'

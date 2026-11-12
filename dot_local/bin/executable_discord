@@ -1,7 +1,7 @@
 #!/bin/bash
 # Discord launcher wrapper for this machine.
 #
-# Three jobs, all consequences of Discord's self-update model:
+# Two jobs, both consequences of Discord's self-update model:
 #  1. Pick a launchable host: Discord's delta updater can abort partway and
 #     leave a half-populated app-<ver>/ dir (host libs such as libffmpeg.so
 #     never land). Never select or launch an incomplete dir; fall back to the
@@ -10,9 +10,6 @@
 #     resources/_app.asar as a ~200-byte stub, which hangs Discord before the
 #     UI starts (no window, no renderer). Detect that and re-download the real
 #     bundle via the system updater_bootstrap.
-#  3. Force X11 mode: Chromium on Wayland drops XF86Launch* keysyms, which
-#     breaks the hl.dsp.pass binds in ~/.config/hypr/modules/binds.lua.
-#     See also the .desktop override in ~/.local/share/applications/.
 
 set -u
 
@@ -102,4 +99,4 @@ fi
 # about six seconds after encoding starts. Making libva unavailable forces
 # software encoding and skips the scorer's hardware path.
 # Remove this line once upstream fixes the scorer.
-exec env LIBVA_DRIVER_NAME=none /usr/bin/discord --ozone-platform=x11 "$@"
+exec env LIBVA_DRIVER_NAME=none /usr/bin/discord "$@"

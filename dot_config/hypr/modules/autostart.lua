@@ -17,11 +17,13 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("cursor-clip --daemon")
     hl.exec_cmd("kbuildsycoca6 --noincremental")
     hl.exec_cmd("easyeffects --gapplication-service")
+    -- Tracks the most recently active MPRIS player so playerctl binds follow it
+    hl.exec_cmd("playerctld daemon")
     -- polkit auth is served by the shell's own agent (ADR 0015); no external agent
     hl.exec_cmd("spotify", {
         workspace = "7"
     })
-    -- Wrapper self-heals Vencord-asr damage and forces X11 (Chromium drops XF86Launch* keys on Wayland)
+    -- Wrapper self-heals Vencord-asr damage
     hl.exec_cmd("/home/alexiz/.local/bin/discord", {
         workspace = "6"
     })

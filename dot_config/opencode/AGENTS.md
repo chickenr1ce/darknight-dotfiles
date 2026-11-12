@@ -4,6 +4,8 @@ Questions are READ only. Do not edit files when asked a question unless explicit
 
 ## Subagents
 
+OpenCode Go is currently not available (no active subscription), so `opencode-go/*` models fail. Until it is back, use Claude subagents instead.
+
 T3 card work: implement on `opencode-go/deepseek-v4.1-flash` high, review on `opencode-go/muse-spark-1.3-contributor` xhigh. One review round; a second only for a High finding.
 
 Write the brief after reading the code: name the contract, the known framework pitfalls, and the acceptance criteria. Implementers iterate on the area's test script and run the repo's full gate once at hand-off. Independent slices run in parallel, each in its own worktree.

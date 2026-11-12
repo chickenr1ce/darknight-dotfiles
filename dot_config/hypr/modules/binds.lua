@@ -106,36 +106,20 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 })
 
 -- Requires playerctl
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), {
+local playerctl = "playerctl --ignore-player=firefox,chromium,chrome,brave,vivaldi,opera,microsoft-edge,msedge,zen,epiphany,firefox-esr,librewolf,waterfox,floorp,thorium,helium,ladybird"
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd(playerctl .. " next"), {
     locked = true
 })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), {
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd(playerctl .. " play-pause"), {
     locked = true
 })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), {
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd(playerctl .. " play-pause"), {
     locked = true
 })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), {
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(playerctl .. " previous"), {
     locked = true
 })
 
 -- Global Keybinds
-hl.bind("XF86Launch8", hl.dsp.pass({
-    window = "class:^(discord)$"
-}))
-
-hl.bind("XF86Launch8", hl.dsp.pass({
-    window = "class:^(discord)$"
-}), {
-    release = true
-})
-
-hl.bind("XF86Launch9", hl.dsp.pass({
-    window = "class:^(discord)$"
-}), {
-    release = true
-})
-
-hl.bind("XF86Launch9", hl.dsp.pass({
-    window = "class:^(discord)$"
-}))
+hl.bind("XF86Launch8", hl.dsp.global("discord:discord-toggle-mute"))
+hl.bind("XF86Launch9", hl.dsp.global("discord:discord-toggle-deafen"))
