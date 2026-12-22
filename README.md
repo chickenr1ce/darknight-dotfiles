@@ -59,6 +59,12 @@ set -gx HSA_OVERRIDE_GFX_VERSION 12.0.1
 
 Rename a file to `*.tmpl` with `chezmoi chattr +template`, then edit it.
 
+Hyprland does not use templates. `~/.config/hypr/hyprland.lua` loads
+`hosts/<hostname>.lua` first, falling back to `hosts/desktop.lua`. Monitors,
+workspaces, keyboard, touchpad and app pins go there; `modules/` is shared.
+Run `chezmoi apply ~/.config/hypr` after pulling a new host file, since only
+existing files are already symlinked.
+
 ## Deliberately not tracked
 
 - `~/.config/fish/fish_variables`: fish rewrites it, and it holds absolute

@@ -53,22 +53,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "steam",
-    match = {
-        class = "^(steam)$"
-    },
-    workspace = "5"
-})
-
-hl.window_rule({
-    name = "discord",
-    match = {
-        class = "^(discord)$"
-    },
-    workspace = "6"
-})
-
-hl.window_rule({
     name = "steam-friends-float",
     match = {
         class = "^(steam)$",
