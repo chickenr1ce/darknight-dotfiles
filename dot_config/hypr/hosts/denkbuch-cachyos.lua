@@ -14,9 +14,10 @@ hl.config({
 })
 hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.25")
 
--- Built-in panel, plus sane defaults for whatever gets plugged in.
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = "1.25" })
+-- Sane defaults for whatever gets plugged in.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Panel, external monitor order, workspaces and lid.
+require("modules/docking")("eDP-1", "1.25")
 
 -- Touchpad gestures (kept from the CachyOS default config)
 hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
@@ -25,5 +26,5 @@ hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })
 
 -- Read by the shared modules.
 host = {
-    screenshot_output = "eDP-1",
+    screenshot_output = "active", -- the focused monitor; the panel is off when docked
 }
