@@ -73,6 +73,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "genshin-keep-unfocused-fps",
+    match = {
+        class = "^(steam_app_2708378656)$"
+    },
+    render_unfocused = true
+})
+
+hl.window_rule({
     name = "opacity",
     match = {
         class = "^(kitty)$"
