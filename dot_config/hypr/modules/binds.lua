@@ -125,3 +125,8 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd(playerctl .. " previous"), {
 -- Global Keybinds
 hl.bind("XF86Launch8", hl.dsp.global("discord:discord-toggle-mute"))
 hl.bind("XF86Launch9", hl.dsp.global("discord:discord-toggle-deafen"))
+
+-- Hex dictation (portal global shortcuts; key is chosen here, not in Hex Settings)
+hl.bind("ALT + SPACE", hl.dsp.global("anomaly.hex:dictation"))
+hl.bind("CTRL + ALT + V", hl.dsp.global("anomaly.hex:paste-last"))
+hl.bind("F9", hl.dsp.global("anomaly.hex:capture"))
